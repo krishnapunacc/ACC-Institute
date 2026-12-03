@@ -329,7 +329,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Gallery</span>
           <h2>Classes &amp; admissions at ACC</h2>
-          <p>Our latest notices and class posters. Tap any image to see it full size.</p>
+          <p>Our latest notices and class posters. Use the arrows or swipe, and tap the poster to see it full size.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter gallery">
           <button class="filter active" data-filter="all">All</button>
@@ -339,8 +339,18 @@
           <button class="filter" data-filter="english">English</button>
           <button class="filter" data-filter="tuition">Tuition</button>
         </div>
+        <!-- Slideshow: shows one poster at a time from the list below -->
+        <div class="g-stage" aria-roledescription="carousel" aria-label="Gallery slideshow">
+          <button class="g-nav g-prev" aria-label="Previous poster">‹</button>
+          <button class="g-main" aria-label="Open poster full size">
+            <img src="images/gallery/japanese-10.jpg" alt="" width="900" height="900">
+          </button>
+          <button class="g-nav g-next" aria-label="Next poster">›</button>
+          <span class="g-count" aria-live="polite"></span>
+          <button class="g-play" aria-label="Pause slideshow">❚❚</button>
+        </div>
         <!-- To add a photo: copy one line below and change the file names and category -->
-        <div class="gallery-grid">
+        <div class="gallery-grid g-thumbs">
           <button class="g-item zoom" data-cat="computer" data-full="images/gallery/computer-1.jpg"><img src="images/gallery/thumb-computer-1.jpg" alt="Computer course poster, ACC Institute Butwal" width="394" height="520" loading="lazy"></button>
           <button class="g-item zoom" data-cat="computer" data-full="images/gallery/computer-2.jpg"><img src="images/gallery/thumb-computer-2.jpg" alt="Computer course poster, ACC Institute Butwal" width="390" height="520" loading="lazy"></button>
           <button class="g-item zoom" data-cat="computer" data-full="images/gallery/computer-3.jpg"><img src="images/gallery/thumb-computer-3.jpg" alt="Computer course poster, ACC Institute Butwal" width="520" height="347" loading="lazy"></button>

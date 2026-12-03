@@ -129,15 +129,73 @@ const SITE = {
   const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1), 4500); };
   if (slides.length) { show(0); restart(); }
 
-  // ---------- Gallery filter ----------
+  // ---------- Gallery slideshow + filter ----------
   const items = [...document.querySelectorAll(".g-item")];
+  const stage = document.querySelector(".g-stage");
+  const mainBtn = stage.querySelector(".g-main");
+  const mainImg = mainBtn.querySelector("img");
+  const countEl = stage.querySelector(".g-count");
+  const playBtn = stage.querySelector(".g-play");
+  const visible = () => items.filter(it => !it.classList.contains("hide"));
+  let gIdx = 0, gTimer = null, gPlaying = !reduce, gHover = false;
+
+  const gShow = i => {
+    const list = visible();
+    if (!list.length) return;
+    gIdx = (i + list.length) % list.length;
+    const el = list[gIdx], thumb = el.querySelector("img");
+    mainImg.classList.remove("in");
+    mainImg.src = el.dataset.full || thumb.src;
+    mainImg.alt = thumb.alt;
+    void mainImg.offsetWidth; mainImg.classList.add("in");
+    countEl.textContent = (gIdx + 1) + " / " + list.length;
+    items.forEach(it => it.classList.toggle("current", it === el));
+    // keep the current thumbnail in view inside the strip (without scrolling the page)
+    const strip = el.parentElement;
+    strip.scrollTo({ left: el.offsetLeft - strip.clientWidth / 2 + el.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    // preload the next poster
+    const nx = list[(gIdx + 1) % list.length];
+    if (nx) { const pre = new Image(); pre.src = nx.dataset.full; }
+  };
+  const gTick = () => { clearInterval(gTimer); if (gPlaying && !gHover) gTimer = setInterval(() => gShow(gIdx + 1), 4000); };
+  const gSetPlay = on => {
+    gPlaying = on;
+    playBtn.textContent = on ? "❚❚" : "▶";
+    playBtn.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
+    gTick();
+  };
+
+  stage.querySelector(".g-prev").addEventListener("click", () => { gShow(gIdx - 1); gTick(); });
+  stage.querySelector(".g-next").addEventListener("click", () => { gShow(gIdx + 1); gTick(); });
+  playBtn.addEventListener("click", () => gSetPlay(!gPlaying));
+  mainBtn.addEventListener("click", () => { gSetPlay(false); open(visible(), gIdx); });
+  items.forEach(it => it.addEventListener("click", () => { gShow(visible().indexOf(it)); gTick(); }));
+  [stage, document.querySelector(".g-thumbs")].forEach(el => {
+    el.addEventListener("mouseenter", () => { gHover = true; gTick(); });
+    el.addEventListener("mouseleave", () => { gHover = false; gTick(); });
+  });
+  // swipe on phones
+  let sx = null;
+  stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { gShow(gIdx + (dx < 0 ? 1 : -1)); gTick(); }
+  });
+  // only run while the gallery is on screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(en => { gHover = !en[0].isIntersecting; gTick(); }).observe(stage);
+  }
+
   document.querySelectorAll(".filter").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === btn));
       const f = btn.dataset.filter;
       items.forEach(it => it.classList.toggle("hide", f !== "all" && it.dataset.cat !== f));
+      gShow(0); gTick();
     });
   });
+  gShow(0); gSetPlay(gPlaying);
 
   // ---------- Lightbox (any .zoom element) ----------
   const lb = document.getElementById("lightbox");
@@ -150,11 +208,8 @@ const SITE = {
     lb.querySelectorAll(".lb-nav").forEach(b => (b.hidden = group.length < 2));
     lb.hidden = false; document.body.style.overflow = "hidden";
   };
-  document.querySelectorAll(".zoom").forEach(el => {
-    el.addEventListener("click", () => {
-      const list = el.classList.contains("g-item") ? items.filter(it => !it.classList.contains("hide")) : [el];
-      open(list, list.indexOf(el));
-    });
+  document.querySelectorAll(".zoom:not(.g-item)").forEach(el => {
+    el.addEventListener("click", () => open([el], 0));
   });
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; lbImg.src = ""; };
   lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); open(group, idx - 1); });
