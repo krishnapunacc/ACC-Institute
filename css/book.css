@@ -60,3 +60,10 @@ a { color: var(--primary); }
   .bk-hero { background: none; color: #000; padding: 0; }
 }
 @media (max-width: 420px) { .bk-top .bk-btn { padding: .45em .8em; font-size: .85rem; } .bk-brand img { width: 34px; height: auto; } }
+/* aligned columns from Word tab stops (balance sheets, stock lists) */
+.bk-body .row { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(calc(var(--n) - 1), minmax(0, 1fr)); gap: 4px 14px; padding: 3px 8px; border-bottom: 1px dashed var(--line); font-size: .97rem; }
+.bk-body .row span:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.bk-body .row.bold { font-weight: 600; background: var(--bg-alt); border-radius: 6px; border-bottom: 0; margin-top: 6px; }
+.bk-body p { margin: .45em 0; }
+.bk-credit { color: var(--muted); font-size: .92rem; background: var(--bg-alt); padding: 10px 14px; border-radius: 10px; }
+@media (max-width: 520px) { .bk-body .row { font-size: .88rem; gap: 2px 8px; padding: 3px 2px; } }
