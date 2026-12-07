@@ -414,3 +414,26 @@ img.is-placeholder { background: #e8eef7; }
   .g-thumbs .g-item { flex-basis: 64px; height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-main img.in { animation: none; opacity: 1; } }
+
+/* ---------- Study notes / books ---------- */
+.cc-link { display: inline-block; margin-top: 8px; font-weight: 600; font-size: .9rem; color: var(--accent); text-decoration: none; }
+.cc-link:hover { text-decoration: underline; }
+.book-grid { display: grid; gap: 24px; max-width: 900px; margin: 0 auto; }
+.book-card { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.book-cover { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 3/4; padding: 18px 16px 14px 24px; border-radius: 6px 12px 12px 6px; background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; text-decoration: none; box-shadow: 8px 10px 24px rgba(15,35,70,.28); transition: transform .3s; }
+.book-cover::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--accent); border-radius: 6px 0 0 6px; }
+.book-cover:hover { transform: translateY(-4px) rotate(-1deg); }
+.bc-top { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.bc-title { font: 700 1.35rem/1.2 var(--font-head); }
+.bc-apps { display: flex; gap: 6px; }
+.bc-apps i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; font: 700 .9rem var(--font-head); font-style: normal; }
+.bc-foot { font-size: .72rem; opacity: .8; border-top: 1px solid rgba(255,255,255,.3); padding-top: 8px; }
+.book-body h3 { margin: 0 0 .4em; }
+.book-body p { color: var(--muted); margin: 0 0 .8em; }
+.book-meta { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.1em; }
+.book-meta li { background: var(--bg-alt); border-radius: 999px; padding: .2em .8em; font-size: .85rem; color: var(--primary); font-weight: 500; }
+.book-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) {
+  .book-card { grid-template-columns: 1fr; padding: 18px; }
+  .book-cover { width: 170px; margin: 0 auto; }
+}
